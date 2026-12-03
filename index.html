@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you my beloved ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+/* BODY */
+body {
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #222222;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.28);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* MAIN CONTAINER */
+.wrapper {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px;
+}
+
+/* MAIN CARD */
+.card {
+    width: min(100%, 330px);
+    height: min(590px, calc(100vh - 36px));
+    min-height: 520px;
+    background: #f7f7f7;
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(0,0,0,.35),
+                0 3px 10px rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.8);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(0,0,0,.16);
+    border-radius: 23px;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* PAGE */
+.page {
+    width: 100%;
+    height: 100%;
+    padding: 28px 25px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.page.active {
+    display: flex;
+    animation: pageIn .55s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* LABEL */
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #666666;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* TITLE */
+.title {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #171717;
+    margin-bottom: 7px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    max-width: 250px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #666666;
+    font-weight: 500;
+    margin-bottom: 17px;
+}
+
+/* CHARACTER */
+.character {
+    width: 165px;
+    height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    animation: floating 3.5s ease-in-out infinite;
+}
+
+.character img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(1);
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* ENVELOPE */
+.envelope {
+    width: 220px;
+    height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0 17px;
+    cursor: pointer;
+    transition: transform .3s ease;
+}
+
+.envelope img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(1) drop-shadow(0 9px 12px rgba(0,0,0,.16));
+}
+
+.envelope:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.envelope:active {
+    transform: scale(.96);
+}
+
+/* BUTTON */
+.primary-btn {
+    border: none;
+    background: #171717;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(0,0,0,.18);
+    transition: .25s ease;
+}
+
+.primary-btn:hover {
+    background: #333333;
+    transform: translateY(-2px);
+}
+
+.primary-btn:active {
+    transform: scale(.95);
+}
+
+/* PAGE 2 */
+.page-two {
+    justify-content: center;
+}
+
+.page-two .character {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 7px;
+}
+
+.question {
+    font-family: "Playfair Display", serif;
+    color: #171717;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 7px;
+}
+
+.question-sub {
+    font-size: 12.5px;
+    color: #666666;
+    line-height: 1.6;
+    max-width: 240px;
+    margin-bottom: 24px;
+}
+
+/* ANSWER BUTTONS */
+.answer-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 70px;
+    position: relative;
+}
+
+.yes-btn {
+    border: none;
+    background: #171717;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 15px rgba(0,0,0,.18);
+    transition: transform .4s cubic-bezier(.22,1,.36,1);
+}
+
+.no-btn {
+    border: none;
+    background: #e5e5e5;
+    color: #333333;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.no-btn:hover {
+    background: #d7d7d7;
+}
+
+/* PAGE 3 */
+.page-three {
+    justify-content: flex-start;
+    padding-top: 23px;
+    padding-bottom: 23px;
+}
+
+.page-three .character {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    margin-bottom: 7px;
+}
+
+.page-three .title {
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+/* LETTER */
+.letter-box {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background: #eeeeee;
+    border: 1px solid #d0d0d0;
+    border-radius: 18px;
+    padding: 17px 15px;
+    overflow-y: auto;
+    text-align: left;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+.letter-box::-webkit-scrollbar {
+    width: 3px;
+}
+
+.letter-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.letter-box::-webkit-scrollbar-thumb {
+    background: #888888;
+    border-radius: 10px;
+}
+
+/* LONG TEXT */
+.long-text {
+    font-family: "DM Sans", sans-serif;
+    color: #292929;
+    font-size: 12.5px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* CONTINUE BUTTON */
+.continue-btn {
+    margin-top: 13px;
+    flex-shrink: 0;
+}
+
+/* PAGE 4 */
+.page-four .character {
+    width: 205px;
+    height: 205px;
+    margin-bottom: 12px;
+}
+
+.thank-you {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    line-height: 1.45;
+    color: #171717;
+    font-weight: 600;
+    max-width: 265px;
+}
+
+.small-heart {
+    margin-top: 12px;
+    color: #555555;
+    font-size: 20px;
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(0,0,0,.16);
+    border-radius: 50%;
+    background: rgba(248,248,248,.96);
+    color: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    z-index: 9999;
+    transition: .25s ease;
+}
+
+.music-control:hover {
+    transform: scale(1.08);
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    color: rgba(35,35,35,.55);
+    pointer-events: none;
+    z-index: 999;
+    animation: heartFloat 5s linear forwards;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: .8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE SMALL */
+@media(max-height:650px) {
+    .card {
+        height: calc(100vh - 24px);
+        min-height: 500px;
+    }
+
+    .page {
+        padding: 20px;
+    }
+
+    .character {
+        width: 140px;
+        height: 140px;
+    }
+
+    .envelope {
+        width: 195px;
+        height: 135px;
+        margin-bottom: 12px;
+    }
+
+    .page-two .character {
+        width: 145px;
+        height: 145px;
+    }
+
+    .page-four .character {
+        width: 170px;
+        height: 170px;
+    }
+
+    .question {
+        font-size: 24px;
+    }
+}
+
+/* VERY SMALL PHONE */
+@media(max-width:350px) {
+    .wrapper {
+        padding: 10px;
+    }
+
+    .card {
+        width: 100%;
+        height: calc(100vh - 20px);
+        border-radius: 25px;
+    }
+
+    .page {
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 23px;
+    }
+
+    .character {
+        width: 145px;
+        height: 145px;
+    }
+
+    .envelope {
+        width: 190px;
+        height: 130px;
+    }
+
+    .page-three .character {
+        width: 110px;
+        height: 110px;
+    }
+
+    .long-text {
+        font-size: 12px;
+    }
+
+    .music-control {
+        right: 12px;
+        bottom: 12px;
+        width: 38px;
+        height: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="musik.mp3" loop preload="auto" autoplay></audio>
+
+<!-- MUSIC CONTROL -->
+<button class="music-control" id="musicButton"
+    onclick="toggleMusic()" aria-label="Kontrol musik">
+    ♫
+</button>
+
+<div class="wrapper">
+<main class="card">
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+    <div class="character">
+        <img src="icon1.webp" alt="Karakter">
+    </div>
+
+    <h1 class="title">
+        a little note for you
+    </h1>
+
+    <p class="subtitle">
+        ada beberapa hal yang selama ini ingin aku sampaikan.
+        tolongg dibaca yaa!!!
+    </p>
+
+    <div class="envelope" onclick="openPageTwo()">
+        <img src="envelope.png" alt="Envelope">
+    </div>
+
+    <button class="primary-btn" onclick="openPageTwo()">
+        buka pesan
+    </button>
+
+</section>
+
+<!-- PAGE 2 -->
+<section class="page page-two" id="page2">
+
+    <div class="character">
+        <img src="icon2.webp" alt="Karakter">
+    </div>
+
+    <h2 class="question">
+        Boleh aku bicara sebentar?
+    </h2>
+
+    <p class="question-sub">
+        aku nggak berharap apa-apa darimu.
+        aku hanya ingin meminta maaf dan berterima kasih.
+    </p>
+
+    <div class="answer-area">
+
+        <button class="yes-btn" id="yesBtn" onclick="yesAnswer()">
+            iya, aku mau baca
+        </button>
+
+        <button class="no-btn" id="noBtn" onclick="noAnswer()">
+            aku belum siap
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 3 -->
+<section class="page page-three" id="page3">
+
+    <div class="character">
+        <img src="icon3.webp" alt="Karakter">
+    </div>
+
+    <h2 class="title">
+        FOR YOU ♡
+    </h2>
+
+    <div class="letter-box">
+
+        <div class="long-text">
+
+Hai, kamu.
+
+Aku nggak tahu apakah pesan ini masih pantas untuk sampai ke kamu. Mungkin sekarang kita sudah punya kehidupan masing-masing, dan mungkin namaku juga sudah bukan bagian dari hari-harimu. Tapi ada beberapa hal yang rasanya perlu aku sampaikan, bukan untuk mengulang cerita lama, apalagi meminta kamu kembali. Aku cuma ingin mengakui hal-hal yang dulu mungkin belum sempat aku katakan dengan benar.
+
+Pertama, aku mau minta maaf.
+
+Maaf untuk semua sikapku yang pernah membuat kamu kecewa. Maaf untuk kata-kata yang mungkin masih kamu ingat karena menyakitkan. Maaf kalau pernah ada saat ketika kamu berusaha menjelaskan perasaanmu, tetapi aku justru sibuk membela diri sendiri. Maaf karena mungkin aku lebih sering memahami setelah semuanya terlambat, setelah kamu lelah, setelah keadaan berubah, dan setelah aku nggak lagi punya kesempatan untuk memperbaikinya.
+
+Aku sadar, niat baik saja nggak cukup kalau sikapku justru meninggalkan luka. Mungkin ada hal-hal yang dulu terlihat kecil bagiku, tetapi ternyata berat buat kamu. Mungkin ada janji yang nggak bisa aku tepati, perhatian yang kurang, atau perasaanmu yang pernah aku anggap sepele. Aku nggak akan mencari alasan untuk membenarkan itu semua. Kalau aku pernah membuatmu merasa sendirian saat kita masih bersama, aku benar-benar minta maaf.
+
+Maaf juga karena mungkin aku bukan orang yang mudah untuk dipahami. Maaf kalau pernah membuatmu mempertanyakan diri sendiri, merasa kurang dihargai, atau bertanya-tanya apakah kamu sudah cukup berusaha. Kamu nggak seharusnya harus terus-menerus meminta hal-hal sederhana yang seharusnya bisa aku berikan dengan tulus.
+
+Aku tahu, kata maaf nggak bisa memutar waktu. Kata maaf juga nggak otomatis menghapus apa yang pernah kamu rasakan. Aku nggak meminta kamu melupakan semuanya, memaafkan aku sekarang, atau membalas pesan ini. Kamu berhak punya perasaanmu sendiri, termasuk kalau ternyata kamu sudah nggak ingin membicarakan masa lalu lagi.
+
+Lalu, ada satu hal lain yang ingin aku ucapkan: terima kasih.
+
+Terima kasih pernah hadir dalam hidupku. Terima kasih untuk waktu yang kamu berikan, untuk perhatian yang mungkin dulu sering aku terima begitu saja, untuk obrolan sederhana, tawa yang pernah kita bagi, dan hal-hal kecil yang sekarang hanya bisa aku kenang dari jauh.
+
+Terima kasih karena pernah berusaha memahami aku, bahkan pada saat aku sendiri belum benar-benar memahami diriku. Terima kasih untuk kesabaranmu, untuk kesempatan-kesempatan yang pernah kamu berikan, dan untuk semua kebaikan yang mungkin nggak pernah sempat aku balas dengan sepadan.
+
+Ada banyak hal sederhana yang dulu terasa biasa saja, tetapi sekarang aku mengerti bahwa semuanya punya arti. Percakapan tanpa tujuan, kabar singkat tentang harimu, candaan yang mungkin cuma kita yang mengerti, dan kehadiran seseorang yang bisa diajak berbagi cerita. Aku nggak tahu apakah kamu masih mengingatnya, tapi aku akan tetap menghargai bahwa semua itu pernah menjadi bagian dari hidupku.
+
+Kalau pada akhirnya kita memang hanya ditakdirkan untuk saling mengenal sampai di sini, aku akan belajar menerima itu. Nggak semua orang yang pernah begitu berarti harus tetap tinggal selamanya. Ada pertemuan yang mengajarkan banyak hal, lalu ada perpisahan yang memaksa kita tumbuh, meskipun prosesnya nggak selalu mudah.
+
+Aku juga sedang belajar menerima bahwa mungkin ada luka yang nggak bisa aku perbaiki, dan ada kesempatan yang memang sudah lewat. Aku nggak ingin mengganggu ketenanganmu atau membuatmu merasa harus menanggung perasaanku. Setelah pesan ini, kamu nggak punya kewajiban untuk menjawab apa pun.
+
+Aku cuma berharap hidup memperlakukanmu dengan baik. Semoga hari-harimu dipenuhi hal-hal yang membuatmu tenang. Semoga semua yang sedang kamu perjuangkan menemukan jalannya. Semoga kamu dikelilingi orang-orang yang bisa menghargai kamu, mendengarkanmu, dan menyayangimu dengan cara yang baik. Semoga kamu nggak perlu merasa sendirian ketika sedang lelah, dan semoga kamu selalu punya alasan untuk tersenyum, bahkan di hari yang berat.
+
+Sekali lagi, maaf untuk bagian dari masa lalu yang pernah terasa menyakitkan karena aku. Terima kasih karena pernah menjadi bagian dari cerita hidupku.
+
+Aku nggak tahu bagaimana kamu akan mengingatku nanti. Mungkin sebagai seseorang yang pernah membuatmu bahagia, mungkin juga sebagai seseorang yang pernah mengecewakanmu. Apa pun itu, aku akan menerima bahwa aku punya bagian dalam cerita tersebut, dengan segala kurang dan salahku.
+
+Jaga diri baik-baik, ya.
+
+Semoga kamu bahagia. Bukan karena aku, bukan untuk membuktikan apa pun kepada siapa pun, tetapi karena kamu memang pantas mendapatkan hidup yang baik dan hati yang tenang.
+
+Terima kasih untuk semuanya. Maaf untuk semuanya.
+
+Selamat melanjutkan hidupmu. Aku akan melakukan hal yang sama.
+
+        </div>
+
+    </div>
+
+    <button class="primary-btn continue-btn" onclick="openPageFour()">
+        terakhir ♡
+    </button>
+
+</section>
+
+<!-- PAGE 4 -->
+<section class="page page-four" id="page4">
+
+    <div class="character">
+        <img src="bucket.png" alt="Karakter">
+    </div>
+
+    <div class="thank-you">
+        TERIMA KASIH PERNAH MENJADI BAGIAN DARI HIDUPKU.
+
+        MAAF UNTUK HAL-HAL YANG BELUM BISA AKU PERBAIKI.
+
+        SEMOGA KAMU SELALU BAHAGIA, DI MANA PUN HIDUP MEMBAWAMU.
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+/* MUSIC */
+
+const bgMusic = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+let musicStarted = false;
+
+function startMusic() {
+
+    if (!bgMusic) return;
+
+    bgMusic.volume = 0.45;
+
+    const playPromise = bgMusic.play();
+
+    if (playPromise !== undefined) {
+
+        playPromise
+            .then(() => {
+                musicStarted = true;
+                musicButton.innerHTML = "♫";
+            })
+            .catch(() => {
+                musicStarted = false;
+                musicButton.innerHTML = "♪";
+            });
+
+    }
+
+}
+
+/* TRY AUTOPLAY */
+
+window.addEventListener("load", () => {
+    startMusic();
+});
+
+/* MUSIC AFTER FIRST INTERACTION */
+
+document.addEventListener("click", () => {
+
+    if (!musicStarted) {
+        startMusic();
+    }
+
+}, { once: true });
+
+/* MUSIC BUTTON */
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+
+        bgMusic.play()
+            .then(() => {
+                musicStarted = true;
+                musicButton.innerHTML = "♫";
+            })
+            .catch(() => {});
+
+    } else {
+
+        bgMusic.pause();
+        musicStarted = false;
+        musicButton.innerHTML = "♪";
+
+    }
+
+}
+
+/* PAGE SYSTEM */
+
+function showPage(pageNumber) {
+
+    document.querySelectorAll(".page")
+        .forEach(page => {
+            page.classList.remove("active");
+        });
+
+    const targetPage =
+        document.getElementById("page" + pageNumber);
+
+    targetPage.classList.add("active");
+
+}
+
+/* PAGE 1 → PAGE 2 */
+
+function openPageTwo() {
+
+    startMusic();
+    createHearts();
+
+    setTimeout(() => {
+        showPage(2);
+    }, 180);
+
+}
+
+/* YES BUTTON */
+
+function yesAnswer() {
+
+    startMusic();
+    createHearts();
+
+    setTimeout(() => {
+        showPage(3);
+    }, 350);
+
+}
+
+/* NO BUTTON */
+
+function noAnswer() {
+
+    startMusic();
+
+    const subtitle =
+        document.querySelector(".question-sub");
+
+    subtitle.textContent =
+        "Nggak apa-apa. Kamu nggak harus membaca sekarang. Ambil waktu sebanyak yang kamu butuhkan.";
+
+    const noButton =
+        document.getElementById("noBtn");
+
+    noButton.textContent = "aku mengerti";
+
+}
+
+/* PAGE 3 → PAGE 4 */
+
+function openPageFour() {
+
+    startMusic();
+    createHearts();
+
+    setTimeout(() => {
+
+        showPage(4);
+        createHearts();
+
+    }, 300);
+
+}
+
+/* FLOATING HEART */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML =
+        Math.random() > .5 ? "♡" : "♥";
+
+    heart.style.left =
+        (Math.random() * 100) + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 12) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6500);
+
+}
+
+/* HEART BURST */
+
+function createHearts() {
+
+    for (let i = 0; i < 6; i++) {
+
+        setTimeout(
+            createHeart,
+            i * 120
+        );
+
+    }
+
+}
+
+/* RANDOM HEART */
+
+setInterval(() => {
+
+    if (Math.random() > .6) {
+        createHeart();
+    }
+
+}, 3000);
+
+</script>
+
+</body>
+</html>
